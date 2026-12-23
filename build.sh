@@ -25,8 +25,8 @@ trap 'rm -rf "$T"' EXIT
 if [ "$VARIANT" = site ]; then
   # L'archivio e lo sha256 sono quelli di Package.swift di Sparkle. In bin/ ci sono gli strumenti per l'appcast.
   curl -fsSL --retry 3 -o "$T/sparkle.zip" \
-    https://github.com/sparkle-project/Sparkle/releases/download/2.11.1/Sparkle-for-Swift-Package-Manager.zip
-  echo "a2117a9371eae8058cee212525e16c0613b553ab068e66e70642e3b0a3ef9628  $T/sparkle.zip" | shasum -a 256 -c -
+    https://github.com/sparkle-project/Sparkle/releases/download/2.11.0/Sparkle-for-Swift-Package-Manager.zip
+  echo "f5328479d1cc4474e22ee872b4bba05f1db736490aedf9edfa50cf07f98a6c15  $T/sparkle.zip" | shasum -a 256 -c -
   rm -rf "$SPARKLE"
   ditto -x -k "$T/sparkle.zip" "$SPARKLE"
 fi
@@ -55,7 +55,7 @@ if [ "$VARIANT" = site ]; then
   mkdir "$APP/Contents/Frameworks"
   ditto "$SPARKLE/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 else
-  for K in $(plutil -convert xml1 -o - "$PLIST" | sed -n 's/^\t<key>\(SU.*\)<\/key>$/\1/p'); do set_plist "Delete :$K"; done
+  for K in $(sed -n 's/^[[:space:]]*<key>\(SU[^<]*\)<.*/\1/p' Info.plist); do set_plist "Delete :$K"; done
 fi
 
 xattr -cr "$APP"
