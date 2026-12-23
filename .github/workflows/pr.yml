@@ -1,0 +1,39 @@
+name: Gate PR
+# Solo runner ospitati da GitHub, in sola lettura e senza segreti: il Mac self-hosted
+# (chiavi di firma, chiave App Store Connect) non esegue mai codice delle PR.
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    # Immagine fissa: build.sh tratta i warning come errori, e un Xcode nuovo può aggiungerne.
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: ./test.sh
+      - run: ./build.sh
+  sicurezza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks elenca i commit della PR via API
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gitleaks scorre i commit della PR
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLEAKS_ENABLE_COMMENTS: false # commentare la PR chiederebbe `pull-requests: write`
+  # L'unico check da rendere obbligatorio su main: passa solo se tutti gli altri job sono riusciti.
+  pr-ok:
+    if: always()
+    needs: [test, sicurezza]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: jq -e 'all(.[]; .result == "success")' <<< '${{ toJSON(needs) }}'
