@@ -1,0 +1,43 @@
+name: Release
+# Solo a mano: `versione` crea il tag, `macos` pubblica il DMG (R2 e GitHub Release) e il pkg del Mac App Store.
+# Contratto e segreti: https://github.com/camillobucciarelli/officina#macos-macosyml
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [beta, release]
+        default: beta
+permissions:
+  contents: read
+jobs:
+  versione:
+    permissions:
+      contents: write # push del tag
+    uses: camillobucciarelli/officina/.github/workflows/versione.yml@8ff3a5b140af3281f0e8d761933f84c1f18927a6 # v1.3.0
+    with:
+      channel: ${{ inputs.channel }}
+  macos:
+    needs: versione
+    permissions:
+      contents: write # GitHub Release
+    uses: camillobucciarelli/officina/.github/workflows/macos.yml@8ff3a5b140af3281f0e8d761933f84c1f18927a6 # v1.3.0
+    with:
+      tag: ${{ needs.versione.outputs.tag }}
+    secrets:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      MACOS_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_CERTIFICATE_P12_BASE64 }}
+      MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+      MACOS_PROVISION_PROFILE_BASE64: ${{ secrets.MACOS_PROVISION_PROFILE_BASE64 }}
+      APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      # Valori nell'environment `app-store`.
+      MAS_CERTIFICATE_P12_BASE64: ${{ secrets.MAS_CERTIFICATE_P12_BASE64 }}
+      MAS_CERTIFICATE_PASSWORD: ${{ secrets.MAS_CERTIFICATE_PASSWORD }}
+      MAS_PROVISION_PROFILE_BASE64: ${{ secrets.MAS_PROVISION_PROFILE_BASE64 }}

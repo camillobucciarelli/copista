@@ -22,6 +22,7 @@
 "menu.removeOlderHour" = "Más antiguos de 1 hora";
 "menu.removeOlderDay" = "Más antiguos de 24 horas";
 "menu.settings" = "Ajustes…";
+"menu.checkUpdates" = "Buscar actualizaciones…";
 "panel.search.placeholder" = "Buscar texto o etiqueta";
 "panel.search.a11y" = "Buscar en el portapapeles";
 "panel.section.pinned" = "Fijados";

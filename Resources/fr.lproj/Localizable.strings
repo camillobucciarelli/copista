@@ -22,6 +22,7 @@
 "menu.removeOlderHour" = "Plus anciens que 1 heure";
 "menu.removeOlderDay" = "Plus anciens que 24 heures";
 "menu.settings" = "Réglages…";
+"menu.checkUpdates" = "Rechercher les mises à jour…";
 "panel.search.placeholder" = "Rechercher un texte ou une étiquette";
 "panel.search.a11y" = "Rechercher dans le presse-papiers";
 "panel.section.pinned" = "Épinglés";

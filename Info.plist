@@ -9,13 +9,17 @@
     <key>CFBundleIdentifier</key><string>dev.camillobucciarelli.copista</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.2.0</string>
-    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>1.3.0</string>
+    <key>CFBundleVersion</key><string>47</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>ITSAppUsesNonExemptEncryption</key><false/>
     <key>LSMinimumSystemVersion</key><string>11.0</string>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSDownloadsFolderUsageDescription</key><string>Copista legge il file "text-0.txt" inviato da Android, mette il testo negli appunti ed elimina il file.</string>
+    <key>SUFeedURL</key><string>https://copista.camillobucciarelli.dev/macos/appcast.xml</string>
+    <key>SUEnableInstallerLauncherService</key><true/>
+    <key>SUVerifyUpdateBeforeExtraction</key><true/>
+    <key>SURequireSignedFeed</key><true/>
 </dict>
 </plist>
