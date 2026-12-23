@@ -49,6 +49,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         // Scorciatoia globale (predefinita ⌘⇧V)
         settings.globalFailed = !registerGlobal(shortcuts.shortcut(for: .openHistory))
+
+        #if SITE
+        Updater.start()
+        #endif
     }
 
     private func registerGlobal(_ shortcut: Shortcut?) -> Bool {
@@ -170,6 +174,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
         addItem(to: menu, L("menu.settings"), #selector(showSettings)).keyEquivalent = ","
+        #if SITE
+        addItem(to: menu, L("menu.checkUpdates"), #selector(checkUpdates))
+        #endif
         addItem(to: menu, L("menu.quit"), #selector(quit)).keyEquivalent = "q"
     }
 
@@ -184,6 +191,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func showHistory() { panel.show() }
 
     @objc private func showSettings() { settings.show() }
+
+    #if SITE
+    @objc private func checkUpdates() { Updater.check() }
+    #endif
 
     @objc private func clearAll() {
         if store.clear() > 0 { syncClipboard() }

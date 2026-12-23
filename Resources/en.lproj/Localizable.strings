@@ -22,6 +22,7 @@
 "menu.removeOlderHour" = "Older Than 1 Hour";
 "menu.removeOlderDay" = "Older Than 24 Hours";
 "menu.settings" = "Settings…";
+"menu.checkUpdates" = "Check for Updates…";
 "panel.search.placeholder" = "Search text or label";
 "panel.search.a11y" = "Search clipboard";
 "panel.section.pinned" = "Pinned";

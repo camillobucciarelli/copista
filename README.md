@@ -8,10 +8,10 @@ App per la barra dei menu di macOS. Tiene lo storico dei testi copiati.
 
 ```bash
 ./build.sh
-open build/Copista.app
+open build/macos/Build/Products/Release-store/Copista.app
 ```
 
-Requisito: Xcode Command Line Tools. macOS 11 o successivo.
+Requisito: Xcode Command Line Tools. `./build.sh` compila la variante `store` (macOS 11 o successivo); `./build.sh site` la variante del DMG, con gli aggiornamenti di [Sparkle](https://sparkle-project.org) (macOS 12 o successivo). Le due varianti sono in sandbox.
 
 ## Lingue
 
@@ -71,20 +71,19 @@ da Android entra nello storico in chiaro. Eliminare l'elemento a mano dalla list
 
 ## Dati
 
-- Storico: `~/Library/Application Support/Copista/history.json` (testo in chiaro, max 100 elementi).
+- Storico: `~/Library/Containers/dev.camillobucciarelli.copista/Data/Library/Application Support/Copista/history.json` (testo in chiaro, max 100 elementi).
+- Lo zip fino alla 1.2.0 non era in sandbox: al primo avvio la variante `site` sposta storico e preferenze nel container (`container-migration.plist`), se il container non esiste già.
 - Gli elementi marcati come riservati dai password manager non sono registrati.
 
-## Mac App Store
+## Release
 
-Il job `appstore` (sui tag `v*` e a mano con `workflow_dispatch`) esegue `appstore.sh`. Prerequisiti una tantum sul Mac del runner:
+Solo a mano: Actions › Release › Run workflow, con il canale `beta` o `release`. Il workflow chiama [`versione` e `macos` di officina](https://github.com/camillobucciarelli/officina#versione-versioneyml): crea il tag, pubblica il DMG notarizzato (R2 e GitHub Release) e carica il pkg su App Store Connect. Segreti, environment `app-store` e ripresa di una release fallita sono descritti lì.
 
-- Nel portachiavi login: "Apple Distribution" e "3rd Party Mac Developer Installer" (nomi sovrascrivibili con `SIGN_APP` / `SIGN_PKG`).
-- Provisioning profile in `~/.private_keys/Copista_AppStore.provisionprofile` (o `PROFILE`).
-- Chiave API `AuthKey_<ID>.p8` in `~/.private_keys`.
-- Secret del repository `ASC_KEY_ID` e `ASC_ISSUER_ID`.
-- Il runner va avviato da terminale con `./run.sh` (non come servizio LaunchAgent), altrimenti codesign non può usare il portachiavi di login.
+- La versione è `CFBundleShortVersionString` in `Info.plist`: va alzata prima della prima beta di una nuova versione. `CFBundleVersion` è solo il minimo del contatore e non si tocca: il numero di build lo dà il tag.
+- `SUPublicEDKey` in `Info.plist` deve corrispondere al segreto `SPARKLE_ED_PRIVATE_KEY`; se manca o è diversa, il job `site` fallisce prima di pubblicare.
+- Sparkle è fissato in `build.sh` (versione e sha256): dependabot non lo aggiorna.
 
-Prova locale senza upload: `BUILD_NUMBER=1 ./appstore.sh --no-upload`.
+Prova locale senza firma: `BUILD=1 tool/ci/release.sh macos site` (oppure `store`).
 
 ## Sito
 

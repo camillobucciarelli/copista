@@ -22,6 +22,7 @@
 "menu.removeOlderHour" = "Älter als 1 Stunde";
 "menu.removeOlderDay" = "Älter als 24 Stunden";
 "menu.settings" = "Einstellungen …";
+"menu.checkUpdates" = "Nach Updates suchen …";
 "panel.search.placeholder" = "Text oder Etikett suchen";
 "panel.search.a11y" = "Zwischenablage durchsuchen";
 "panel.section.pinned" = "Angeheftet";

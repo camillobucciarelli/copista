@@ -2,6 +2,8 @@ name: Gate PR
 # Solo runner ospitati da GitHub, in sola lettura e senza segreti: il Mac self-hosted
 # (chiavi di firma, chiave App Store Connect) non esegue mai codice delle PR.
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 permissions:
@@ -14,7 +16,26 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: ./test.sh
-      - run: ./build.sh
+      # Gli script di officina alla stessa versione usata da release.yml, che dependabot aggiorna.
+      - id: officina
+        run: sed -n 's|.*/officina/.*/macos.yml@\([0-9a-f]\{40\}\) .*|sha=\1|p' .github/workflows/release.yml | tee -a "$GITHUB_OUTPUT" | grep .
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: camillobucciarelli/officina
+          ref: ${{ steps.officina.outputs.sha }}
+          path: .officina
+          persist-credentials: false
+      # Le due varianti come nella release, ma senza firma né segreti.
+      - name: Build site e store
+        env:
+          CHANNEL: beta
+          BUILD: 1
+        run: |
+          VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)
+          export VERSION
+          .officina/script/release/macos_build.sh site
+          .officina/script/release/macos_build.sh store
+      - run: .officina/script/release/store_bundle_check.sh build/macos/Build/Products/Release-store/Copista.app
   sicurezza:
     runs-on: ubuntu-latest
     timeout-minutes: 15
