@@ -11,7 +11,7 @@ FEATURES
 • Receive text from Android: when you send text from your Android phone to the Mac, Copista puts it on the clipboard and in the history. The feature is off until you enable it from the menu.
 
 PRIVACY
-• The history stays only on your Mac. No network connections, no account, no analytics.
+• The history stays only on your Mac. This version never connects to the internet. No account, no analytics.
 • Text flagged as confidential by password managers is not recorded.
 
 PERMISSIONS

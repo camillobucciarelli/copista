@@ -11,7 +11,7 @@ RECURSOS
 • Receber texto do Android: quando você envia um texto do telefone Android para o Mac, o Copista o coloca na área de transferência e no histórico. O recurso fica desativado até você ativá-lo no menu.
 
 PRIVACIDADE
-• O histórico fica apenas no seu Mac. Sem conexões de rede, sem contas, sem análises.
+• O histórico fica apenas no seu Mac. Esta versão nunca se conecta à internet. Sem contas, sem análises.
 • Os textos marcados como confidenciais pelos gerenciadores de senhas não são registrados.
 
 PERMISSÕES

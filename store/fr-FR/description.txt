@@ -11,7 +11,7 @@ FONCTIONS
 • Recevoir du texte d’Android : lorsque vous envoyez un texte de votre téléphone Android vers le Mac, Copista le place dans le presse-papiers et dans l’historique. La fonction est désactivée tant que vous ne l’activez pas depuis le menu.
 
 CONFIDENTIALITÉ
-• L’historique reste uniquement sur votre Mac. Aucune connexion réseau, aucun compte, aucune analyse.
+• L’historique reste uniquement sur votre Mac. Cette version ne se connecte jamais à Internet. Aucun compte, aucune analyse.
 • Les textes marqués comme confidentiels par les gestionnaires de mots de passe ne sont pas enregistrés.
 
 AUTORISATIONS
