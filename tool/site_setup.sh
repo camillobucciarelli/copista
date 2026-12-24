@@ -241,7 +241,6 @@ if (( ${#WRITTEN_SECRET[@]} < 4 )); then
   warn "Non tutti i secret sono stati salvati (permessi di gh?). Impostali a mano con: gh secret set <NOME>"
   confirm "Hai impostato a mano i secret mancanti?" || exit 1
 fi
-set_var SITE_BASE_URL "https://$DOMAIN"
 pause
 
 stage "GitHub: primo upload"

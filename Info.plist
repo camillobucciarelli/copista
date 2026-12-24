@@ -18,6 +18,7 @@
     <key>NSHighResolutionCapable</key><true/>
     <key>NSDownloadsFolderUsageDescription</key><string>Copista legge il file "text-0.txt" inviato da Android, mette il testo negli appunti ed elimina il file.</string>
     <key>SUFeedURL</key><string>https://copista.camillobucciarelli.dev/macos/appcast.xml</string>
+    <!-- SUPublicEDKey: chiave pubblica di Sparkle, da aggiungere qui prima della prima release (README.md) -->
     <key>SUEnableInstallerLauncherService</key><true/>
     <key>SUVerifyUpdateBeforeExtraction</key><true/>
     <key>SURequireSignedFeed</key><true/>
