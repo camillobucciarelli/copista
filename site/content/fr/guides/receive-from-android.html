@@ -1,0 +1,17 @@
+<p class="lead">Envoyez un texte de votre téléphone Android vers le Mac : Copista le place dans le presse-papiers et dans l’historique. La fonction est désactivée tant que vous ne l’activez pas.</p>
+<h2>L’activer</h2>
+<ol class="steps">
+<li><p>Ouvrez les réglages</p><p>Cliquez sur l’icône dans la barre des menus, choisissez @ui:menu.settings et ouvrez l’onglet @ui:settings.general.</p></li>
+<li><p>Activez l’option</p><p>Activez @ui:settings.android, lisez le message et cliquez sur @ui:button.enable.</p></li>
+<li><p>Accordez l’autorisation</p><p>macOS demande si Copista peut utiliser le dossier Téléchargements. Autorisez-le.</p></li>
+</ol>
+<h2>Envoyer un texte</h2>
+<p>Envoyez le texte du téléphone au Mac avec votre app de partage. Le texte doit arriver dans le dossier Téléchargements sous la forme d’un fichier nommé <code>text-0.txt</code> (ou <code>text-0 2.txt</code>, etc.). Copista lit le fichier, copie le texte puis supprime le fichier.</p>
+<div class="callout callout-warn"><p><strong>Le fichier ne va pas dans la Corbeille</strong></p><p>Copista le supprime définitivement. Le texte reste dans l’historique.</p></div>
+<h2>Si le texte n’arrive pas</h2>
+<ul>
+<li>Vérifiez le nom du fichier : Copista ignore tous les autres fichiers du dossier.</li>
+<li>Le fichier doit contenir du texte brut en UTF-8 et ne pas dépasser 1 Mo.</li>
+<li>Si l’enregistrement est suspendu, le fichier reste dans le dossier jusqu’à la reprise.</li>
+<li>S’il manque l’autorisation, ouvrez Réglages Système, Confidentialité et sécurité, Fichiers et dossiers, et autorisez Téléchargements pour Copista.</li>
+</ul>
