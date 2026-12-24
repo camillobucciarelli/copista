@@ -1,6 +1,6 @@
 name: Gate PR
-# Solo runner ospitati da GitHub, in sola lettura e senza segreti: il Mac self-hosted
-# (chiavi di firma, chiave App Store Connect) non esegue mai codice delle PR.
+# Solo runner ospitati da GitHub, in sola lettura e senza segreti: le chiavi di firma
+# e la chiave App Store Connect non passano mai per il codice delle PR.
 on:
   push:
     branches: [main]
