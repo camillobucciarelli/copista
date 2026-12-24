@@ -18,7 +18,7 @@ Requisito: Xcode Command Line Tools. `./build.sh` compila la variante `store` (m
 Italiano, inglese, spagnolo, francese, tedesco, portoghese (Brasile). L'app usa la lingua di macOS; se la lingua non è disponibile, usa l'inglese.
 I testi sono in `Resources/<lingua>.lproj/`. Per una nuova lingua, copiare `en.lproj` e tradurre i valori.
 
-Il sito (`site/`) ha le stesse lingue: ogni pagina contiene tutte le lingue e mostra quella del browser, oppure quella nel link (`index.html#en`).
+Il sito (`site/`) ha le stesse lingue, una cartella per lingua (`it/`, `es/`…; l'inglese è alla radice). I vecchi link con la lingua nel frammento (`support.html#it`) funzionano ancora.
 I testi della scheda del Mac App Store sono in `store/<locale>/` (sottotitolo, descrizione, parole chiave, testo promozionale, novità). Vanno copiati a mano in App Store Connect.
 
 ## Uso
@@ -97,9 +97,9 @@ Prova locale senza firma: `BUILD=1 tool/ci/release.sh macos site` (oppure `store
 
 ## Sito
 
-Il sito (home, supporto, privacy) è in `site/`: HTML scritto a mano, un solo `style.css`, immagini in `site/img/`, nessuna build. Il workflow `Site`, [quello di officina](https://github.com/camillobucciarelli/officina#sito-siteyml), carica ogni file sotto `site/` in un bucket Cloudflare R2 dietro un dominio personalizzato, a ogni push su `main` che cambia `site/` e a mano con `workflow_dispatch`.
+Il sito (home, guide, download, supporto, privacy) è in `site/` e si compila con `tool/ci/site.sh`; regole e guide nuove in [site/README.md](site/README.md). Il workflow `Site`, [quello di officina](https://github.com/camillobucciarelli/officina#sito-siteyml), carica il risultato in un bucket Cloudflare R2 dietro un dominio personalizzato, a ogni push su `main` che cambia `site/` e a mano con `workflow_dispatch`.
 
-- `download.html` (stabile) e `beta/download.html` contengono segnaposto (`__VERSION__`): escono solo con una release del loro canale, quindi fino ad allora rispondono 404 e nessuna pagina le collega. La home porta alle GitHub Releases; dopo la prima versione stabile i suoi link possono passare a `download.html`.
+- Le pagine `download.html` e `beta/download.html`, in ogni lingua, contengono segnaposto (`__VERSION__`): escono solo con una release del loro canale o con un avvio a mano di `Site`, non con un push. Tutto il sito porta a `download.html`: prima della prima versione stabile risponde 404. Nessuna pagina collega la beta.
 - Secret del repository: `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ACCOUNT_ID`, `R2_BUCKET`.
 - R2 non serve l'indice di cartella: ogni link nomina il file (`index.html`, `support.html`, `privacy.html`). La radice `/` funziona solo con una Transform Rule di Cloudflare impostata a mano (Rewrite URL: path `/` → `/index.html`).
 

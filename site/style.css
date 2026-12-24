@@ -34,7 +34,7 @@ ul,ol{padding:0;list-style:none}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--brand);overflow-wrap:anywhere}
 a:hover{color:var(--brand-hover)}
-a:focus-visible,select:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:var(--radius-xs)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:var(--radius-xs)}
 kbd{font:400 13px/20px var(--font-mono);background:var(--surface-raised);color:var(--ink);border:1px solid var(--border-strong);border-radius:var(--radius-xs);padding:0 4px;white-space:nowrap}
 code{font:400 .9em/1.4 var(--font-mono)}
 [hidden]{display:none!important}
@@ -45,18 +45,31 @@ code{font:400 .9em/1.4 var(--font-mono)}
 .small{font-size:.875rem;line-height:1.43;color:var(--ink-muted)}
 /* Intestazione */
 .site-header{border-bottom:1px solid var(--border-subtle)}
-.site-header .wrap{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.site-header .wrap{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 1.5rem/1.25 var(--font-serif);letter-spacing:-.015em}
 .brand:hover{color:var(--ink)}
 .brand img{width:32px;height:32px;border-radius:8px}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-left:auto}
 .nav a{padding:9px 12px;border-radius:var(--radius-sm);text-decoration:none;color:var(--ink);font-weight:600;font-size:.9375rem;line-height:1.333}
 .nav a:hover{background:var(--surface-hover)}
-.nav a[aria-current=page]{background:var(--surface-selected)}
-.nav a.btn-sm{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;background:var(--brand);color:var(--on-brand);font-weight:700}
-.nav a.btn-sm:hover{background:var(--brand-hover);color:var(--on-brand)}
-.nav select{font:600 .9375rem/1.333 var(--font-sans);min-height:44px;padding:9px 12px;margin:0 8px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:transparent;color:var(--ink)}
-.nav select option{color:#1c1c1a;background:#fff}
+.nav a[aria-current]{background:var(--surface-selected)}
+.btn-sm{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:var(--radius-sm);background:var(--brand);color:var(--on-brand);font-weight:700;font-size:.9375rem;line-height:1.333;text-decoration:none}
+.btn-sm:hover{background:var(--brand-hover);color:var(--on-brand)}
+/* Sotto i 880px i link vanno su una riga propria, dopo marchio, lingua e download. */
+@media(max-width:879px){.site-header .wrap{padding-top:12px;padding-bottom:8px}.lang{margin-left:auto}.nav{order:1;flex-basis:100%;margin:0 -12px;flex-wrap:nowrap;overflow-x:auto}.nav a{white-space:nowrap}}
+@media(max-width:479px){.site-header .wrap{padding-left:16px;padding-right:16px}.brand{font-size:1.25rem}.nav a{padding-left:10px;padding-right:10px}.btn-sm{padding-left:14px;padding-right:14px}.lang-button .chevron{display:none}}
+/* Lingua: popover nativo, senza script. Dove manca il posizionamento ad ancora resta l'angolo della testata. */
+.lang-button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:transparent;color:var(--ink);font:600 .9375rem/1.333 var(--font-sans);cursor:pointer}
+.lang-button:hover{background:var(--surface-hover)}
+.lang-button svg{flex:none}
+.lang-menu{position:absolute;inset:auto;top:72px;right:max(24px,calc(50vw - 556px));min-width:200px;margin:0;padding:8px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--surface-raised);color:var(--ink);box-shadow:var(--shadow)}
+@supports(position-area:block-end){.lang-menu{inset:auto;position-area:block-end span-inline-start;position-try-fallbacks:flip-inline;margin:8px 0}}
+.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:8px 12px;border-radius:var(--radius-sm);color:var(--ink);font-weight:600;font-size:.9375rem;text-decoration:none}
+.lang-menu a:hover{background:var(--surface-hover);color:var(--ink)}
+.lang-menu a[aria-current]{background:var(--surface-selected)}
+.lang-menu a[aria-current]::after{content:"✓";content:"✓"/"";color:var(--brand)}
+/* Senza popover le lingue restano sempre visibili, come link. */
+@supports not selector(:popover-open){.lang-button{display:none}.lang-menu{position:static;display:flex;flex-wrap:wrap;padding:0;border:0;background:none;box-shadow:none}}
 /* Testi */
 h1,h2{font-family:var(--font-serif);font-weight:600;letter-spacing:-.015em;color:var(--ink)}
 h1{font-size:clamp(2rem,5.5vw,4rem);line-height:1.05}
@@ -167,6 +180,21 @@ h3{font-size:1.0625rem;line-height:1.41;font-weight:700}
 .prev-next a:hover{border-color:var(--brand);color:var(--ink)}
 .prev-next .next{text-align:right}
 .prev-next span{font-size:.8125rem;line-height:1.385;color:var(--ink-muted)}
+.callout{padding:20px 24px;border-radius:var(--radius-md);background:var(--brand-subtle);border:1px solid var(--border-subtle)}
+.callout>*+*{margin-top:6px}
+.callout strong{color:var(--ink)}
+.callout-warn{background:var(--surface);border-color:#f2a33a}
+.guide-article ul:not([class]),.guide-article ol:not([class]){padding-left:22px;list-style:disc}
+.guide-article ul:not([class])>li+li{margin-top:8px}
+.facts{border-top:1px solid var(--border-subtle)}
+.facts>div{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--border-subtle)}
+.facts dt{flex:1 1 200px;font-weight:600}
+.facts dd{flex:2 1 300px;color:var(--ink-muted)}
+.link-list{border-top:1px solid var(--border-subtle)}
+.link-list a{display:flex;flex-direction:column;padding:16px 12px;border-bottom:1px solid var(--border-subtle);color:var(--ink);text-decoration:none}
+.link-list a:hover{background:var(--surface-hover);color:var(--ink)}
+.link-list strong{font-size:1.0625rem}
+.link-list span{color:var(--ink-muted)}
 /* Piè di pagina */
 .site-footer{border-top:1px solid var(--border-subtle)}
 .site-footer .wrap{padding-top:40px;padding-bottom:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
