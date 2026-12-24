@@ -14,14 +14,14 @@ jobs:
   versione:
     permissions:
       contents: write # push del tag
-    uses: camillobucciarelli/officina/.github/workflows/versione.yml@8ff3a5b140af3281f0e8d761933f84c1f18927a6 # v1.3.0
+    uses: camillobucciarelli/officina/.github/workflows/versione.yml@26067679d711dab493bfedd0c154f5ea215b9c3b # v1.4.0
     with:
       channel: ${{ inputs.channel }}
   macos:
     needs: versione
     permissions:
       contents: write # GitHub Release
-    uses: camillobucciarelli/officina/.github/workflows/macos.yml@8ff3a5b140af3281f0e8d761933f84c1f18927a6 # v1.3.0
+    uses: camillobucciarelli/officina/.github/workflows/macos.yml@26067679d711dab493bfedd0c154f5ea215b9c3b # v1.4.0
     with:
       tag: ${{ needs.versione.outputs.tag }}
     secrets:
