@@ -1,6 +1,5 @@
 name: Release
-# Solo a mano: `versione` crea il tag, `macos` pubblica il DMG (R2 e GitHub Release) e il pkg del Mac App Store.
-# Contratto e segreti: https://github.com/camillobucciarelli/officina#macos-macosyml
+
 on:
   workflow_dispatch:
     inputs:
@@ -8,31 +7,32 @@ on:
         type: choice
         options: [beta, release]
         default: beta
+
 permissions:
   contents: read
+
 jobs:
-  versione:
+  release:
     permissions:
-      contents: write # push del tag
-    uses: camillobucciarelli/officina/.github/workflows/versione.yml@26067679d711dab493bfedd0c154f5ea215b9c3b # v1.4.0
+      contents: write # tag e GitHub Release
+    uses: camillobucciarelli/officina/.github/workflows/release.yml@a346a6d147be2b77014ee37d9dc7cce5b28858ce # v1.5.0
     with:
       channel: ${{ inputs.channel }}
-  macos:
-    needs: versione
-    permissions:
-      contents: write # GitHub Release
-    uses: camillobucciarelli/officina/.github/workflows/macos.yml@26067679d711dab493bfedd0c154f5ea215b9c3b # v1.4.0
-    with:
-      tag: ${{ needs.versione.outputs.tag }}
     secrets:
+      ENV_DART_DEFINE: ${{ secrets.ENV_DART_DEFINE }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       MACOS_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_CERTIFICATE_P12_BASE64 }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
       MACOS_PROVISION_PROFILE_BASE64: ${{ secrets.MACOS_PROVISION_PROFILE_BASE64 }}
+      MACOS_EXTENSION_PROVISION_PROFILE_BASE64: ${{ secrets.MACOS_EXTENSION_PROVISION_PROFILE_BASE64 }}
       APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
       APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
       SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -41,3 +41,12 @@ jobs:
       MAS_CERTIFICATE_P12_BASE64: ${{ secrets.MAS_CERTIFICATE_P12_BASE64 }}
       MAS_CERTIFICATE_PASSWORD: ${{ secrets.MAS_CERTIFICATE_PASSWORD }}
       MAS_PROVISION_PROFILE_BASE64: ${{ secrets.MAS_PROVISION_PROFILE_BASE64 }}
+      MAS_EXTENSION_PROVISION_PROFILE_BASE64: ${{ secrets.MAS_EXTENSION_PROVISION_PROFILE_BASE64 }}
+      # Valore nell'environment `play-store`.
+      PLAY_SERVICE_ACCOUNT_JSON_BASE64: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON_BASE64 }}
+      # Valori nell'environment `chrome-web-store`.
+      CHROME_WEB_STORE_CLIENT_ID: ${{ secrets.CHROME_WEB_STORE_CLIENT_ID }}
+      CHROME_WEB_STORE_CLIENT_SECRET: ${{ secrets.CHROME_WEB_STORE_CLIENT_SECRET }}
+      CHROME_WEB_STORE_REFRESH_TOKEN: ${{ secrets.CHROME_WEB_STORE_REFRESH_TOKEN }}
+      CHROME_WEB_STORE_PUBLISHER_ID: ${{ secrets.CHROME_WEB_STORE_PUBLISHER_ID }}
+      CHROME_WEB_STORE_EXTENSION_ID: ${{ secrets.CHROME_WEB_STORE_EXTENSION_ID }}

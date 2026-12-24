@@ -17,9 +17,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: ./test.sh
       # Gli script di officina alla stessa versione usata da release.yml, che dependabot aggiorna.
-      - id: officina
-        run: sed -n 's|.*/officina/.*/macos.yml@\([0-9a-f]\{40\}\) .*|sha=\1|p' .github/workflows/release.yml | tee -a "$GITHUB_OUTPUT" | grep .
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &versione-officina
+        id: officina
+        run: sed -n 's|.*/officina/.*/release.yml@\([0-9a-f]\{40\}\) .*|sha=\1|p' .github/workflows/release.yml | tee -a "$GITHUB_OUTPUT" | grep .
+      - &script-officina
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: camillobucciarelli/officina
           ref: ${{ steps.officina.outputs.sha }}
@@ -36,20 +38,26 @@ jobs:
           .officina/script/release/macos_build.sh site
           .officina/script/release/macos_build.sh store
       - run: .officina/script/release/store_bundle_check.sh build/macos/Build/Products/Release-store/Copista.app
+      # Solo un avviso: serve per la release, non per unire una PR.
+      - name: Chiave pubblica di Sparkle
+        run: |
+          /usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' Info.plist > /dev/null 2>&1 ||
+            echo "::warning file=Info.plist::Manca SUPublicEDKey: la release fallirebbe dopo aver creato il tag (README.md, «Release»)."
   sicurezza:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: read
-      pull-requests: read # gitleaks elenca i commit della PR via API
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # gitleaks scorre i commit della PR
-      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+          fetch-depth: 0 # gitleaks scorre la storia
+      - *versione-officina
+      - *script-officina
+      # Come nel Gate PR di officina: ogni commit della PR o del push, senza token.
+      - name: gitleaks
         env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GITLEAKS_ENABLE_COMMENTS: false # commentare la PR chiederebbe `pull-requests: write`
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: .officina/script/gate/gitleaks.sh "$BASE" "$HEAD"
   # L'unico check da rendere obbligatorio su main: passa solo se tutti gli altri job sono riusciti.
   pr-ok:
     if: always()

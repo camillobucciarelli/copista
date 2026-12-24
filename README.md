@@ -77,20 +77,32 @@ da Android entra nello storico in chiaro. Eliminare l'elemento a mano dalla list
 
 ## Release
 
-Solo a mano: Actions › Release › Run workflow, con il canale `beta` o `release`. Il workflow chiama [`versione` e `macos` di officina](https://github.com/camillobucciarelli/officina#versione-versioneyml): crea il tag, pubblica il DMG notarizzato (R2 e GitHub Release) e carica il pkg su App Store Connect. Segreti, environment `app-store` e ripresa di una release fallita sono descritti lì.
+Solo a mano: Actions › Release › Run workflow, con il canale `beta` o `release`. Il workflow chiama [`release.yml` di officina](https://github.com/camillobucciarelli/officina#release-releaseyml), con un file identico in tutte le app: controlla che ci sia tutto, crea il tag, pubblica il DMG notarizzato (R2 e GitHub Release), carica il pkg su App Store Connect e aggiorna le pagine download del sito. Segreti, environment `app-store` e ripresa di una release fallita sono descritti lì.
 
+- Variabile del repository: `PLATFORMS` = `macos`.
 - La versione è `CFBundleShortVersionString` in `Info.plist`: va alzata prima della prima beta di una nuova versione. `CFBundleVersion` è solo il minimo del contatore e non si tocca: il numero di build lo dà il tag.
-- `SUPublicEDKey` in `Info.plist` deve corrispondere al segreto `SPARKLE_ED_PRIVATE_KEY`; se manca o è diversa, il job `site` fallisce prima di pubblicare.
+- `SUPublicEDKey` in `Info.plist` deve corrispondere al segreto `SPARKLE_ED_PRIVATE_KEY`; se manca o è diversa, il job `site` fallisce prima di pubblicare, ma il tag c'è già. La coppia si crea una volta sola, dalla radice del repo, su un Mac (la chiave privata resta nel portachiavi: conservarne una copia, senza non si possono più aggiornare le app installate):
+
+  ```bash
+  ./build.sh site # scarica gli strumenti di Sparkle
+  bin=build/macos/SourcePackages/artifacts/sparkle/Sparkle/bin
+  "$bin/generate_keys" --account copista
+  sed -i '' "s|<!-- SUPublicEDKey.*-->|<key>SUPublicEDKey</key><string>$("$bin/generate_keys" --account copista -p)</string>|" Info.plist
+  "$bin/generate_keys" --account copista -x sparkle.key
+  gh secret set SPARKLE_ED_PRIVATE_KEY < sparkle.key && rm sparkle.key
+  ```
 - Sparkle è fissato in `build.sh` (versione e sha256): dependabot non lo aggiorna.
 
 Prova locale senza firma: `BUILD=1 tool/ci/release.sh macos site` (oppure `store`).
 
 ## Sito
 
-Il sito (home, supporto, privacy) è in `site/`: HTML scritto a mano, un solo `style.css`, immagini in `site/img/`, nessuna build. Il workflow `Site` carica ogni file sotto `site/` in un bucket Cloudflare R2 dietro un dominio personalizzato, a ogni push su `main` che cambia `site/` e a mano con `workflow_dispatch`.
+Il sito (home, supporto, privacy) è in `site/`: HTML scritto a mano, un solo `style.css`, immagini in `site/img/`, nessuna build. Il workflow `Site`, [quello di officina](https://github.com/camillobucciarelli/officina#sito-siteyml), carica ogni file sotto `site/` in un bucket Cloudflare R2 dietro un dominio personalizzato, a ogni push su `main` che cambia `site/` e a mano con `workflow_dispatch`.
 
-- Secret del repository: `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ACCOUNT_ID`, `R2_BUCKET`. Variabile opzionale `SITE_BASE_URL` (URL pubblico del dominio).
+- `download.html` (stabile) e `beta/download.html` contengono segnaposto (`__VERSION__`): escono solo con una release del loro canale, quindi fino ad allora rispondono 404 e nessuna pagina le collega. La home porta alle GitHub Releases; dopo la prima versione stabile i suoi link possono passare a `download.html`.
+- Secret del repository: `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ACCOUNT_ID`, `R2_BUCKET`.
 - R2 non serve l'indice di cartella: ogni link nomina il file (`index.html`, `support.html`, `privacy.html`). La radice `/` funziona solo con una Transform Rule di Cloudflare impostata a mano (Rewrite URL: path `/` → `/index.html`).
+
 Prima configurazione (bucket, dominio, secret, primo upload): `tool/site_setup.sh`, una procedura guidata.
 
 ## Licenza
