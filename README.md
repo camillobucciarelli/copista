@@ -107,4 +107,8 @@ Prima configurazione (bucket, dominio, secret, primo upload): `tool/site_setup.s
 
 ## Licenza
 
-GNU AGPL-3.0, con i permessi aggiuntivi per la distribuzione sugli store in [LICENSE-EXCEPTIONS.txt](LICENSE-EXCEPTIONS.txt). Vedi [LICENSE](LICENSE).
+Copyright (C) 2026 Camillo Bucciarelli
+
+Questo programma è software libero: puoi ridistribuirlo e/o modificarlo secondo i termini della GNU Affero General Public License pubblicata dalla Free Software Foundation, nella versione 3 della licenza oppure (a tua scelta) in una versione successiva (`AGPL-3.0-or-later`). Vedi [LICENSE](LICENSE).
+
+I permessi aggiuntivi previsti dalla sezione 7 della licenza, per la distribuzione sugli store, sono in [LICENSE-EXCEPTIONS.txt](LICENSE-EXCEPTIONS.txt).
