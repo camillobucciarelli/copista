@@ -58,10 +58,17 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: .officina/script/gate/gitleaks.sh "$BASE" "$HEAD"
+  sito:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: tool/ci/site.sh
+      - run: python3 tool/ci/site_check.py build/site
   # L'unico check da rendere obbligatorio su main: passa solo se tutti gli altri job sono riusciti.
   pr-ok:
     if: always()
-    needs: [test, sicurezza]
+    needs: [test, sicurezza, sito]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

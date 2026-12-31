@@ -1,0 +1,595 @@
+{
+ "name": "Copista",
+ "base": "https://copista.camillobucciarelli.dev/",
+ "root": "en",
+ "ui": "Resources/{}.lproj/Localizable.strings",
+ "langs": {
+  "en": {
+   "name": "English"
+  },
+  "it": {
+   "name": "Italiano"
+  },
+  "es": {
+   "name": "Español"
+  },
+  "fr": {
+   "name": "Français"
+  },
+  "de": {
+   "name": "Deutsch"
+  },
+  "pt": {
+   "name": "Português",
+   "ui": "pt-BR"
+  }
+ },
+ "text": {
+  "en": {
+   "skip": "Skip to content",
+   "nav": "Main",
+   "features": "Features",
+   "privacy": "Privacy",
+   "support": "Support",
+   "download": "Download",
+   "language": "Language",
+   "tagline": "Your copied text history, in the menu bar. Developed by Camillo Bucciarelli.",
+   "footer": "Footer",
+   "licence": "AGPL-3.0 license",
+   "coffee": "Buy me a coffee",
+   "source": "Source code",
+   "guides": "Guides",
+   "guides_lead": "What Copista does and how to use it, one task at a time.",
+   "privacy_policy": "Privacy policy",
+   "help": "Help",
+   "prev_next": "Previous and next guide",
+   "prev": "Previous",
+   "next": "Next"
+  },
+  "it": {
+   "skip": "Vai al contenuto",
+   "nav": "Principale",
+   "features": "Funzioni",
+   "privacy": "Privacy",
+   "support": "Supporto",
+   "download": "Scarica",
+   "language": "Lingua",
+   "tagline": "Lo storico dei testi copiati, nella barra dei menu. Sviluppato da Camillo Bucciarelli.",
+   "footer": "Piè di pagina",
+   "licence": "Licenza AGPL-3.0",
+   "coffee": "Offrimi un caffè",
+   "source": "Codice sorgente",
+   "guides": "Guide",
+   "guides_lead": "Che cosa fa Copista e come si usa, un compito alla volta.",
+   "privacy_policy": "Informativa sulla privacy",
+   "help": "Aiuto",
+   "prev_next": "Guida precedente e successiva",
+   "prev": "Precedente",
+   "next": "Successiva"
+  },
+  "es": {
+   "skip": "Saltar al contenido",
+   "nav": "Principal",
+   "features": "Funciones",
+   "privacy": "Privacidad",
+   "support": "Soporte",
+   "download": "Descargar",
+   "language": "Idioma",
+   "tagline": "El historial de los textos copiados, en la barra de menús. Desarrollado por Camillo Bucciarelli.",
+   "footer": "Pie de página",
+   "licence": "Licencia AGPL-3.0",
+   "coffee": "Invítame a un café",
+   "source": "Código fuente",
+   "guides": "Guías",
+   "guides_lead": "Qué hace Copista y cómo se usa, una tarea cada vez.",
+   "privacy_policy": "Política de privacidad",
+   "help": "Ayuda",
+   "prev_next": "Guía anterior y siguiente",
+   "prev": "Anterior",
+   "next": "Siguiente"
+  },
+  "fr": {
+   "skip": "Aller au contenu",
+   "nav": "Principale",
+   "features": "Fonctions",
+   "privacy": "Confidentialité",
+   "support": "Assistance",
+   "download": "Télécharger",
+   "language": "Langue",
+   "tagline": "L’historique des textes copiés, dans la barre des menus. Développé par Camillo Bucciarelli.",
+   "footer": "Pied de page",
+   "licence": "Licence AGPL-3.0",
+   "coffee": "Offrez-moi un café",
+   "source": "Code source",
+   "guides": "Guides",
+   "guides_lead": "Ce que fait Copista et comment l’utiliser, une tâche à la fois.",
+   "privacy_policy": "Politique de confidentialité",
+   "help": "Aide",
+   "prev_next": "Guide précédent et suivant",
+   "prev": "Précédent",
+   "next": "Suivant"
+  },
+  "de": {
+   "skip": "Zum Inhalt springen",
+   "nav": "Hauptnavigation",
+   "features": "Funktionen",
+   "privacy": "Datenschutz",
+   "support": "Support",
+   "download": "Herunterladen",
+   "language": "Sprache",
+   "tagline": "Der Verlauf deiner kopierten Texte, in der Menüleiste. Entwickelt von Camillo Bucciarelli.",
+   "footer": "Fußbereich",
+   "licence": "AGPL-3.0-Lizenz",
+   "coffee": "Spendiere mir einen Kaffee",
+   "source": "Quellcode",
+   "guides": "Anleitungen",
+   "guides_lead": "Was Copista kann und wie du es benutzt, Aufgabe für Aufgabe.",
+   "privacy_policy": "Datenschutzerklärung",
+   "help": "Hilfe",
+   "prev_next": "Vorherige und nächste Anleitung",
+   "prev": "Zurück",
+   "next": "Weiter"
+  },
+  "pt": {
+   "skip": "Ir para o conteúdo",
+   "nav": "Principal",
+   "features": "Recursos",
+   "privacy": "Privacidade",
+   "support": "Suporte",
+   "download": "Baixar",
+   "language": "Idioma",
+   "tagline": "O histórico dos textos copiados, na barra de menus. Desenvolvido por Camillo Bucciarelli.",
+   "footer": "Rodapé",
+   "licence": "Licença AGPL-3.0",
+   "coffee": "Me pague um café",
+   "source": "Código-fonte",
+   "guides": "Guias",
+   "guides_lead": "O que o Copista faz e como usá-lo, uma tarefa de cada vez.",
+   "privacy_policy": "Política de privacidade",
+   "help": "Ajuda",
+   "prev_next": "Guia anterior e próximo",
+   "prev": "Anterior",
+   "next": "Próximo"
+  }
+ },
+ "pages": {
+  "index": {
+   "en": [
+    "Copista — Clipboard history for the macOS menu bar",
+    "Copista keeps a history of the text you copy and lets you paste it again from the keyboard. Free, open source, stays on your Mac."
+   ],
+   "it": [
+    "Copista — Lo storico dei testi copiati, nella barra dei menu",
+    "Copista tiene lo storico dei testi che copi e ti permette di incollarli di nuovo dalla tastiera. Gratis, open source, resta sul tuo Mac."
+   ],
+   "es": [
+    "Copista — El historial de los textos copiados, en la barra de menús",
+    "Copista guarda el historial de los textos que copias y te permite pegarlos de nuevo desde el teclado. Gratis, de código abierto, se queda en tu Mac."
+   ],
+   "fr": [
+    "Copista — L’historique des textes copiés, dans la barre des menus",
+    "Copista conserve l’historique des textes que vous copiez et vous permet de les coller de nouveau depuis le clavier. Gratuite, open source, elle reste sur votre Mac."
+   ],
+   "de": [
+    "Copista — Der Verlauf deiner kopierten Texte, in der Menüleiste",
+    "Copista speichert einen Verlauf der Texte, die du kopierst, und lässt dich diese per Tastatur wieder einsetzen. Kostenlos, Open Source, bleibt auf deinem Mac."
+   ],
+   "pt": [
+    "Copista — O histórico dos textos copiados, na barra de menus",
+    "O Copista guarda o histórico dos textos que você copia e permite colá-los de novo pelo teclado. Grátis, de código aberto, fica no seu Mac."
+   ]
+  },
+  "download": {
+   "en": [
+    "Download Copista",
+    "Download the latest stable version of Copista for macOS, signed and notarized.",
+    "Download Copista"
+   ],
+   "it": [
+    "Scarica Copista",
+    "Scarica l’ultima versione stabile di Copista per macOS, firmata e notarizzata.",
+    "Scarica Copista"
+   ],
+   "es": [
+    "Descargar Copista",
+    "Descarga la última versión estable de Copista para macOS, firmada y notarizada.",
+    "Descargar Copista"
+   ],
+   "fr": [
+    "Télécharger Copista",
+    "Téléchargez la dernière version stable de Copista pour macOS, signée et notariée.",
+    "Télécharger Copista"
+   ],
+   "de": [
+    "Copista herunterladen",
+    "Lade die neueste stabile Version von Copista für macOS, signiert und notarisiert.",
+    "Copista herunterladen"
+   ],
+   "pt": [
+    "Baixar o Copista",
+    "Baixe a última versão estável do Copista para macOS, assinada e autenticada pela Apple.",
+    "Baixar o Copista"
+   ]
+  },
+  "support": {
+   "en": [
+    "Copista — Support",
+    "Frequently asked questions and help for Copista.",
+    "Support"
+   ],
+   "it": [
+    "Copista — Supporto",
+    "Domande frequenti e assistenza per Copista.",
+    "Supporto"
+   ],
+   "es": [
+    "Copista — Soporte",
+    "Preguntas frecuentes y ayuda para Copista.",
+    "Soporte"
+   ],
+   "fr": [
+    "Copista — Assistance",
+    "Questions fréquentes et assistance pour Copista.",
+    "Assistance"
+   ],
+   "de": [
+    "Copista — Support",
+    "Häufige Fragen und Hilfe zu Copista.",
+    "Support"
+   ],
+   "pt": [
+    "Copista — Suporte",
+    "Perguntas frequentes e ajuda para o Copista.",
+    "Suporte"
+   ]
+  },
+  "privacy": {
+   "en": [
+    "Copista — Privacy Policy",
+    "What Copista stores, where it stores it, and when it connects to the internet.",
+    "Privacy Policy"
+   ],
+   "it": [
+    "Copista — Informativa sulla privacy",
+    "Che cosa salva Copista, dove lo salva e quando si collega a Internet.",
+    "Informativa sulla privacy"
+   ],
+   "es": [
+    "Copista — Política de privacidad",
+    "Qué guarda Copista, dónde lo guarda y cuándo se conecta a Internet.",
+    "Política de privacidad"
+   ],
+   "fr": [
+    "Copista — Politique de confidentialité",
+    "Ce que Copista enregistre, où, et quand l’app se connecte à Internet.",
+    "Politique de confidentialité"
+   ],
+   "de": [
+    "Copista — Datenschutzerklärung",
+    "Was Copista speichert, wo es gespeichert wird und wann sich die App mit dem Internet verbindet.",
+    "Datenschutzerklärung"
+   ],
+   "pt": [
+    "Copista — Política de privacidade",
+    "O que o Copista guarda, onde guarda e quando se conecta à internet.",
+    "Política de privacidade"
+   ]
+  },
+  "beta/download": {
+   "en": [
+    "Copista beta",
+    "Test builds of Copista for macOS.",
+    "Copista beta"
+   ],
+   "it": [
+    "Copista beta",
+    "Versioni di prova di Copista per macOS.",
+    "Copista beta"
+   ],
+   "es": [
+    "Copista beta",
+    "Versiones de prueba de Copista para macOS.",
+    "Copista beta"
+   ],
+   "fr": [
+    "Copista bêta",
+    "Versions de test de Copista pour macOS.",
+    "Copista bêta"
+   ],
+   "de": [
+    "Copista Beta",
+    "Testversionen von Copista für macOS.",
+    "Copista Beta"
+   ],
+   "pt": [
+    "Copista beta",
+    "Versões de teste do Copista para macOS.",
+    "Copista beta"
+   ]
+  }
+ },
+ "guides": [
+  {
+   "en": "Get started",
+   "it": "Per iniziare",
+   "guides": [
+    {
+     "slug": "features",
+     "en": [
+      "Everything Copista does",
+      "A list of the features, each with a link to its guide.",
+      "Features"
+     ],
+     "it": [
+      "Che cosa fa Copista",
+      "L’elenco delle funzioni, ognuna con il link alla sua guida.",
+      "Funzioni"
+     ],
+     "es": [
+      "Todo lo que hace Copista",
+      "La lista de funciones, cada una con un enlace a su guía.",
+      "Funciones"
+     ],
+     "fr": [
+      "Tout ce que fait Copista",
+      "La liste des fonctions, chacune avec un lien vers son guide.",
+      "Fonctions"
+     ],
+     "de": [
+      "Alles, was Copista kann",
+      "Die Liste der Funktionen, jede mit einem Link zu ihrer Anleitung.",
+      "Funktionen"
+     ],
+     "pt": [
+      "Tudo o que o Copista faz",
+      "A lista dos recursos, cada um com um link para o seu guia.",
+      "Recursos"
+     ]
+    },
+    {
+     "slug": "install",
+     "en": [
+      "Install and update Copista",
+      "Install the app, open it for the first time and keep it up to date.",
+      "Install and update"
+     ],
+     "it": [
+      "Installare e aggiornare Copista",
+      "Installa l’app, aprila la prima volta e tienila aggiornata.",
+      "Installare e aggiornare"
+     ],
+     "es": [
+      "Instalar y actualizar Copista",
+      "Instala la app, ábrela por primera vez y mantenla actualizada.",
+      "Instalar y actualizar"
+     ],
+     "fr": [
+      "Installer et mettre à jour Copista",
+      "Installez l’app, ouvrez-la une première fois et gardez-la à jour.",
+      "Installer et mettre à jour"
+     ],
+     "de": [
+      "Copista installieren und aktualisieren",
+      "Installiere die App, öffne sie zum ersten Mal und halte sie aktuell.",
+      "Installieren und aktualisieren"
+     ],
+     "pt": [
+      "Instalar e atualizar o Copista",
+      "Instale o app, abra-o pela primeira vez e mantenha-o atualizado.",
+      "Instalar e atualizar"
+     ]
+    }
+   ],
+   "es": "Para empezar",
+   "fr": "Pour commencer",
+   "de": "Erste Schritte",
+   "pt": "Para começar"
+  },
+  {
+   "en": "Every day",
+   "it": "Ogni giorno",
+   "guides": [
+    {
+     "slug": "use-history",
+     "en": [
+      "Find and paste a copied text",
+      "Open the history, search, choose one or more items and paste them.",
+      "Find and paste"
+     ],
+     "it": [
+      "Trovare e incollare un testo copiato",
+      "Apri lo storico, cerca, scegli uno o più elementi e incollali.",
+      "Trovare e incollare"
+     ],
+     "es": [
+      "Buscar y pegar un texto copiado",
+      "Abre el historial, busca, elige uno o más elementos y pégalos.",
+      "Buscar y pegar"
+     ],
+     "fr": [
+      "Trouver et coller un texte copié",
+      "Ouvrez l’historique, cherchez, choisissez un ou plusieurs éléments et collez-les.",
+      "Trouver et coller"
+     ],
+     "de": [
+      "Einen kopierten Text finden und einsetzen",
+      "Öffne den Verlauf, suche, wähle einen oder mehrere Einträge und setze sie ein.",
+      "Finden und einsetzen"
+     ],
+     "pt": [
+      "Encontrar e colar um texto copiado",
+      "Abra o histórico, busque, escolha um ou mais itens e cole.",
+      "Encontrar e colar"
+     ]
+    },
+    {
+     "slug": "pin-label-edit",
+     "en": [
+      "Pin, label and edit items",
+      "Keep the texts you use often, give them a name and correct them.",
+      "Pin, label, edit"
+     ],
+     "it": [
+      "Fissare, etichettare e modificare",
+      "Conserva i testi che usi spesso, dai loro un nome e correggili.",
+      "Fissare, etichettare, modificare"
+     ],
+     "es": [
+      "Fijar, etiquetar y editar elementos",
+      "Conserva los textos que usas a menudo, ponles nombre y corrígelos.",
+      "Fijar, etiquetar, editar"
+     ],
+     "fr": [
+      "Épingler, étiqueter et modifier",
+      "Gardez les textes que vous utilisez souvent, donnez-leur un nom et corrigez-les.",
+      "Épingler, étiqueter, modifier"
+     ],
+     "de": [
+      "Einträge anheften, benennen und bearbeiten",
+      "Behalte oft genutzte Texte, gib ihnen einen Namen und korrigiere sie.",
+      "Anheften, benennen, bearbeiten"
+     ],
+     "pt": [
+      "Fixar, etiquetar e editar itens",
+      "Guarde os textos que você usa muito, dê um nome a eles e corrija-os.",
+      "Fixar, etiquetar, editar"
+     ]
+    },
+    {
+     "slug": "clean-and-pause",
+     "en": [
+      "Delete items and pause recording",
+      "Remove one item, clean up the history or stop recording for a while.",
+      "Delete and pause"
+     ],
+     "it": [
+      "Eliminare elementi e sospendere la registrazione",
+      "Togli un elemento, pulisci lo storico o ferma la registrazione per un po’.",
+      "Eliminare e sospendere"
+     ],
+     "es": [
+      "Eliminar elementos y pausar el registro",
+      "Quita un elemento, limpia el historial o pausa el registro un rato.",
+      "Eliminar y pausar"
+     ],
+     "fr": [
+      "Supprimer des éléments et suspendre l’enregistrement",
+      "Retirez un élément, nettoyez l’historique ou arrêtez l’enregistrement un moment.",
+      "Supprimer et suspendre"
+     ],
+     "de": [
+      "Einträge löschen und Aufzeichnung anhalten",
+      "Entferne einen Eintrag, räume den Verlauf auf oder halte die Aufzeichnung an.",
+      "Löschen und anhalten"
+     ],
+     "pt": [
+      "Apagar itens e pausar o registro",
+      "Remova um item, limpe o histórico ou pause o registro por um tempo.",
+      "Apagar e pausar"
+     ]
+    }
+   ],
+   "es": "Cada día",
+   "fr": "Au quotidien",
+   "de": "Jeden Tag",
+   "pt": "No dia a dia"
+  },
+  {
+   "en": "Set up",
+   "it": "Impostare",
+   "guides": [
+    {
+     "slug": "paste-and-login",
+     "en": [
+      "Paste automatically and open at login",
+      "Let Copista press ⌘V for you and start with your Mac.",
+      "Automatic paste and login"
+     ],
+     "it": [
+      "Incollare in automatico e aprire al login",
+      "Lascia che Copista prema ⌘V al posto tuo e si apra con il Mac.",
+      "Incolla automatico e login"
+     ],
+     "es": [
+      "Pegar automáticamente y abrir al iniciar sesión",
+      "Deja que Copista pulse ⌘V por ti y se abra con tu Mac.",
+      "Pegado automático e inicio"
+     ],
+     "fr": [
+      "Coller automatiquement et ouvrir à la connexion",
+      "Laissez Copista appuyer sur ⌘V pour vous et s’ouvrir avec votre Mac.",
+      "Collage automatique et connexion"
+     ],
+     "de": [
+      "Automatisch einsetzen und bei der Anmeldung öffnen",
+      "Lass Copista ⌘V für dich drücken und mit deinem Mac starten.",
+      "Automatisches Einsetzen und Anmeldung"
+     ],
+     "pt": [
+      "Colar automaticamente e abrir ao iniciar sessão",
+      "Deixe o Copista pressionar ⌘V por você e abrir junto com o Mac.",
+      "Colagem automática e início"
+     ]
+    },
+    {
+     "slug": "shortcuts",
+     "en": [
+      "Keyboard shortcuts",
+      "All the shortcuts and how to change them."
+     ],
+     "it": [
+      "Scorciatoie da tastiera",
+      "Tutte le scorciatoie e come cambiarle."
+     ],
+     "es": [
+      "Atajos de teclado",
+      "Todos los atajos y cómo cambiarlos."
+     ],
+     "fr": [
+      "Raccourcis clavier",
+      "Tous les raccourcis et comment les changer."
+     ],
+     "de": [
+      "Tastenkürzel",
+      "Alle Tastenkürzel und wie du sie änderst."
+     ],
+     "pt": [
+      "Atalhos de teclado",
+      "Todos os atalhos e como mudá-los."
+     ]
+    },
+    {
+     "slug": "receive-from-android",
+     "en": [
+      "Receive text from Android",
+      "Send a text from the phone and find it in the clipboard of your Mac."
+     ],
+     "it": [
+      "Ricevere testo da Android",
+      "Invia un testo dal telefono e trovalo negli appunti del Mac."
+     ],
+     "es": [
+      "Recibir texto de Android",
+      "Envía un texto desde el teléfono y encuéntralo en el portapapeles del Mac."
+     ],
+     "fr": [
+      "Recevoir du texte d’Android",
+      "Envoyez un texte depuis le téléphone et retrouvez-le dans le presse-papiers du Mac."
+     ],
+     "de": [
+      "Text von Android empfangen",
+      "Sende einen Text vom Telefon und finde ihn in der Zwischenablage deines Mac."
+     ],
+     "pt": [
+      "Receber texto do Android",
+      "Envie um texto do telefone e encontre-o na área de transferência do Mac."
+     ]
+    }
+   ],
+   "es": "Configurar",
+   "fr": "Configurer",
+   "de": "Einrichten",
+   "pt": "Configurar"
+  }
+ ]
+}

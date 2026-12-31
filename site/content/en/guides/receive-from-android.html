@@ -1,0 +1,17 @@
+<p class="lead">Send a text from your Android phone to the Mac: Copista puts it in the clipboard and in the history. The feature is off until you turn it on.</p>
+<h2>Turn it on</h2>
+<ol class="steps">
+<li><p>Open the settings</p><p>Click the menu bar icon, choose @ui:menu.settings and open the @ui:settings.general tab.</p></li>
+<li><p>Turn on the option</p><p>Turn on @ui:settings.android, read the message and click @ui:button.enable.</p></li>
+<li><p>Give the permission</p><p>macOS asks if Copista can use the Downloads folder. Allow it.</p></li>
+</ol>
+<h2>Send a text</h2>
+<p>Send the text from the phone to the Mac with your sharing app. The text must arrive in the Downloads folder as a file named <code>text-0.txt</code> (or <code>text-0 2.txt</code> and so on). Copista reads the file, copies the text and then deletes the file.</p>
+<div class="callout callout-warn"><p><strong>The file does not go to the Trash</strong></p><p>Copista deletes it permanently. The text stays in the history.</p></div>
+<h2>If the text does not arrive</h2>
+<ul>
+<li>Check the name of the file: Copista ignores all the other files in the folder.</li>
+<li>The file must contain plain UTF-8 text and must not be larger than 1 MB.</li>
+<li>If recording is paused, the file stays in the folder until you resume.</li>
+<li>If the permission is missing, open System Settings, Privacy &amp; Security, Files and Folders, and allow Downloads for Copista.</li>
+</ul>
