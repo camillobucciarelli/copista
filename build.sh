@@ -25,8 +25,8 @@ trap 'rm -rf "$T"' EXIT
 if [ "$VARIANT" = site ]; then
   # L'archivio e lo sha256 sono quelli di Package.swift di Sparkle. In bin/ ci sono gli strumenti per l'appcast.
   curl -fsSL --retry 3 -o "$T/sparkle.zip" \
-    https://github.com/sparkle-project/Sparkle/releases/download/2.11.0/Sparkle-for-Swift-Package-Manager.zip
-  echo "f5328479d1cc4474e22ee872b4bba05f1db736490aedf9edfa50cf07f98a6c15  $T/sparkle.zip" | shasum -a 256 -c -
+    https://github.com/sparkle-project/Sparkle/releases/download/2.11.2/Sparkle-for-Swift-Package-Manager.zip
+  echo "0510ce38ba0f7404ea1898c90eb6126990f995fca74e6d0e6145651e5896fa68  $T/sparkle.zip" | shasum -a 256 -c -
   rm -rf "$SPARKLE"
   ditto -x -k "$T/sparkle.zip" "$SPARKLE"
 fi
